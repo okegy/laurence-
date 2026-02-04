@@ -1,0 +1,12 @@
+﻿Python: D:\laurence project folder\backend\venv\Scripts\python.exe
+Version: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+
+1. Testing email_validator...
+[OK] email_validator version: 2.3.0
+
+2. Testing pydantic...
+[OK] pydantic version: 2.5.0
+
+3. Testing app.main...
+[OK] app imported successfully
+[OK] App title: OmniFair AI
