@@ -1,0 +1,131 @@
+====================================================================
+OMNIFAIR AI - LOCAL SETUP INSTRUCTIONS
+====================================================================
+
+CURRENT STATUS:
+✓ Redis - RUNNING on localhost:6379
+✓ PostgreSQL - RUNNING on localhost:5432
+✗ Database 'omnifair' - NOT YET CREATED (needs your PostgreSQL password)
+
+====================================================================
+STEP 1: Setup PostgreSQL Database
+====================================================================
+
+A GUI window should have opened asking for your PostgreSQL password.
+
+Enter your credentials:
+  Username: postgres (default)
+  Password: <your PostgreSQL superuser password>
+
+Then click "Setup Database".
+
+---
+
+If the GUI didn't open or you prefer manual setup:
+
+OPTION A - Using pgAdmin (Recommended if you don't know the password):
+  1. Open pgAdmin 4
+  2. Connect to your PostgreSQL server
+  3. Right-click "Login/Group Roles" → Create → Login/Group Role
+     - Name: omnifair
+     - Password: omnifair_password
+     - Privileges: Can login
+  4. Right-click "Databases" → Create → Database
+     - Database: omnifair
+     - Owner: omnifair
+
+OPTION B - Using SQL (if you know the postgres password):
+  1. Open Command Prompt or PowerShell
+  2. Navigate to PostgreSQL bin directory (usually C:\Program Files\PostgreSQL\XX\bin\)
+  3. Run: psql -U postgres
+  4. Enter your postgres password
+  5. Execute these commands:
+     CREATE USER omnifair WITH PASSWORD 'omnifair_password';
+     CREATE DATABASE omnifair OWNER omnifair;
+     GRANT ALL PRIVILEGES ON DATABASE omnifair TO omnifair;
+     \q
+
+OPTION C - Run the GUI again:
+  python setup_pg_gui.py
+
+====================================================================
+STEP 2: Verify Database Setup
+====================================================================
+
+After creating the database, verify it works:
+
+  python verify_postgres.py
+
+You should see:
+  ✓ Database 'omnifair' already exists
+  ✓ Successfully connected to 'omnifair' database
+
+====================================================================
+STEP 3: Run Main Setup
+====================================================================
+
+Once the database is ready, run:
+
+  python setup_local.py
+
+This will:
+  - Install backend Python dependencies
+  - Run database migrations
+  - Seed initial data (users, drivers, deliveries)
+  - Install frontend dependencies
+  - Create startup scripts
+
+====================================================================
+STEP 4: Start OmniFair AI
+====================================================================
+
+After setup completes, start the system:
+
+  start_omnifair_local.bat
+
+This will open 4 console windows:
+  1. Backend API (http://localhost:8000)
+  2. Celery Worker (background tasks)
+  3. Celery Beat (scheduled tasks)
+  4. Frontend (http://localhost:3000)
+
+====================================================================
+STEP 5: Access the System
+====================================================================
+
+Frontend:  http://localhost:3000
+Backend:   http://localhost:8000
+API Docs:  http://localhost:8000/docs
+
+Demo Credentials:
+  Admin:      admin@omnifair.ai / admin123
+  Dispatcher: dispatcher@omnifair.ai / dispatch123
+  Driver:     john.driver@omnifair.ai / driver123
+
+====================================================================
+TROUBLESHOOTING
+====================================================================
+
+If Python says "psycopg2 not found":
+  pip install psycopg2-binary
+
+If Redis is not running:
+  - Redis is in: d:\laurence project folder\redis\
+  - Start it: Start-Process redis\redis-server.exe
+
+If PostgreSQL password is forgotten:
+  - Reinstall PostgreSQL, OR
+  - Modify pg_hba.conf to use 'trust' authentication temporarily
+
+If migrations fail:
+  - Check DATABASE_URL in backend\.env matches your setup
+  - Default: postgresql://omnifair:omnifair_password@localhost:5432/omnifair
+
+====================================================================
+NEED HELP?
+====================================================================
+
+The GUI tool (setup_pg_gui.py) should handle Step 1 automatically.
+Just enter your PostgreSQL password when prompted.
+
+All setup files are in: d:\laurence project folder\
